@@ -147,6 +147,13 @@ namespace GitCredentialManager
 
                 git.Start(Trace2ProcessClass.Git);
                 string data = git.StandardOutput.ReadToEnd();
+
+                // Read all of standard error to prevent the process from hanging if it writes enough data to fill the buffer
+                if (suppressStreams)
+                {
+                    git.StandardError.ReadToEnd();
+                }
+
                 git.WaitForExit();
 
                 switch (git.ExitCode)
