@@ -107,7 +107,7 @@ public class GitHubAuthChallenge : IEquatable<GitHubAuthChallenge>
 
     public override int GetHashCode()
     {
-        return Domain.GetHashCode() * 1019 ^
-               Enterprise.GetHashCode() * 337;
+        return Domain?.GetHashCode() ?? 0 * 1019 ^
+               Enterprise?.GetHashCode() ?? 0 * 337;
     }
 }
